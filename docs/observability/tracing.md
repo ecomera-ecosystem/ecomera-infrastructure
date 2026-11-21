@@ -20,6 +20,10 @@ Synchronous HTTP and Feign calls propagate the active context in B3 headers. Wit
 B3 propagation, the outgoing request carries the trace and span identifiers (and the sampling
 decision), allowing the next service to continue the trace.
 
+Feign clients need the `feign-micrometer` dependency and Micrometer observation capability enabled.
+The cart, order, and payment services are configured as Feign callers; the target WebMVC service
+extracts the propagated B3 context.
+
 Kafka is an asynchronous boundary. The observed Kafka template writes trace context to Kafka
 record headers, and the observed listener extracts it when consuming the record. The notification
 payload does not need trace identifiers. Check the trace ID and producer/consumer span relationship
