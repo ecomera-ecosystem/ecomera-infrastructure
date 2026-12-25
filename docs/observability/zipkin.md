@@ -14,9 +14,11 @@ docker compose up -d zipkin
 
 Open <http://localhost:9411>.
 
-Services running on the host send spans to `http://localhost:9411/api/v2/spans`
-(`ZIPKIN_URL` in `.env`). Services running **inside** the compose network must use
-`http://zipkin:9411/api/v2/spans` instead.
+Spring services send spans to the ingestion endpoint configured by `ZIPKIN_URL`; include the
+`/api/v2/spans` path, not just the UI base URL. Use
+`http://localhost:9411/api/v2/spans` for services running on the host and
+`http://zipkin:9411/api/v2/spans` for services running inside the Compose network. Set this
+variable in the Spring service's environment; the Zipkin container itself does not consume it.
 
 ## Trace vs span
 

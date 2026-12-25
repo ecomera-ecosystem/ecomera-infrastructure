@@ -87,7 +87,7 @@ Vault only stores **secrets**. Connection info (host, port, db name, usernames) 
 
 ```
 secret/ecomera/
-├── application/          # Shared defaults (eureka.url, zipkin.enabled)
+├── application/          # Shared defaults (eureka.url)
 ├── shared/               # Shared config (eureka.url)
 ├── config-server/        # Config server settings (server.port)
 ├── product-service/
@@ -100,9 +100,11 @@ secret/ecomera/
 ├── auth-service/
 │   ├── db/password
 │   └── jwt/signing-key
-└── api-gateway/
-    └── zipkin/url
 ```
+
+Zipkin's span endpoint is configured for Spring services with `ZIPKIN_URL`; it is not read from
+Vault. See [distributed tracing](docs/observability/tracing.md) for host and Compose-network
+values.
 
 ### Reset Vault (Reinitialize)
 
